@@ -1,0 +1,871 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            #17152d 0%,
+            #0b0b19 45%,
+            #03030a 100%
+        );
+
+    color: white;
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        sans-serif;
+}
+
+
+/* ==============================
+   STARS
+================================ */
+
+.stars {
+    position: fixed;
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.9) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.5) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        95px 95px,
+        145px 145px;
+
+    background-position:
+        20px 30px,
+        70px 90px;
+
+    opacity: 0.45;
+
+    animation: starMove 25s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes starMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-95px);
+    }
+}
+
+
+/* ==============================
+   MOON
+================================ */
+
+.moon {
+    position: fixed;
+
+    width: 110px;
+    height: 110px;
+
+    top: 8%;
+    right: 9%;
+
+    border-radius: 50%;
+
+    background: #eeeeff;
+
+    opacity: 0.9;
+
+    box-shadow:
+        0 0 25px rgba(220, 220, 255, 0.35),
+        0 0 80px rgba(140, 120, 255, 0.12);
+
+    pointer-events: none;
+}
+
+.moon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 105px;
+    height: 105px;
+
+    top: -8px;
+    left: 18px;
+
+    border-radius: 50%;
+
+    background: #080817;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==============================
+   GLASS CARD
+================================ */
+
+.card {
+    width: min(420px, 100%);
+
+    padding: 42px 28px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.5),
+        0 0 50px rgba(110, 90, 255, 0.08);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease;
+
+    animation: cardAppear 1.4s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ==============================
+   CARD TRANSITION
+================================ */
+
+.card.changing {
+    opacity: 0;
+
+    transform:
+        translateY(15px)
+        scale(0.97);
+}
+
+
+/* ==============================
+   SMALL TEXT
+================================ */
+
+.small-text {
+    margin-bottom: 20px;
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    opacity: 0.55;
+}
+
+
+/* ==============================
+   MAIN TITLE
+================================ */
+
+h1 {
+    margin-bottom: 20px;
+
+    font-size: clamp(32px, 9vw, 48px);
+
+    line-height: 1.08;
+
+    font-weight: 600;
+
+    letter-spacing: -1.5px;
+}
+
+
+/* ==============================
+   MESSAGE
+================================ */
+
+p {
+    margin-bottom: 30px;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+
+    opacity: 0.6;
+}
+
+
+/* ==============================
+   BUTTON
+================================ */
+
+button {
+    width: auto;
+
+    min-height: 52px;
+
+    padding: 16px 25px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b7cff,
+            #b56cff
+        );
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 35px rgba(130, 100, 255, 0.3);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 45px rgba(130, 100, 255, 0.45);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .moon {
+        width: 80px;
+        height: 80px;
+
+        top: 7%;
+        right: 7%;
+    }
+
+    .moon::after {
+        width: 77px;
+        height: 77px;
+
+        left: 14px;
+    }
+
+    .card {
+        padding: 38px 22px;
+
+        border-radius: 24px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    button {
+        width: 100%;
+
+        font-size: 12px;
+    }
+}
+/* ==============================
+   FINAL REVEAL
+================================ */
+
+.final-reveal {
+    opacity: 0 !important;
+    transform: scale(0.92) !important;
+}
+
+.final-visible {
+    animation: finalAppear 1.8s ease forwards;
+}
+
+@keyframes finalAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.final-heart {
+    font-size: 60px;
+
+    margin-bottom: 18px;
+
+    animation:
+        heartBeat 1.4s ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 0 25px rgba(255, 80, 150, 0.6)
+        );
+}
+
+@keyframes heartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.final-small {
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    opacity: 0.5;
+
+    margin-bottom: 18px;
+}
+
+.final-title {
+    font-size: clamp(42px, 12vw, 64px);
+
+    letter-spacing: 1px;
+
+    margin-bottom: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #d5caff,
+            #ffffff
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.final-message {
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    opacity: 0.65;
+
+    margin-bottom: 0;
+}
+/* =========================================
+   ULTRA CINEMATIC FINAL REVEAL
+========================================= */
+
+body.final-mode {
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            #21133d 0%,
+            #0c0920 35%,
+            #03030b 70%,
+            #010106 100%
+        );
+
+    transition: background 2.5s ease;
+}
+
+
+/* Deep atmospheric glow */
+
+body.final-mode::before {
+    content: "";
+
+    position: fixed;
+    width: 420px;
+    height: 420px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(145, 92, 255, 0.22),
+            rgba(80, 40, 180, 0.08) 40%,
+            transparent 70%
+        );
+
+    filter: blur(20px);
+
+    animation: galaxyPulse 5s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes galaxyPulse {
+
+    0%,
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(0.8);
+
+        opacity: 0.45;
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.35);
+
+        opacity: 0.9;
+    }
+}
+
+
+/* =========================================
+   FINAL CARD
+========================================= */
+
+.card.final-visible {
+
+    position: relative;
+
+    width: min(560px, 92%);
+
+    padding: 55px 35px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.075),
+            rgba(130,90,255,0.035)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.14);
+
+    box-shadow:
+        0 30px 120px rgba(0,0,0,0.65),
+        0 0 100px rgba(120,80,255,0.16);
+
+    overflow: hidden;
+
+    animation: finalCardAppear 2s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+@keyframes finalCardAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.88);
+        filter: blur(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================
+   FINAL HEART
+========================================= */
+
+.final-heart {
+
+    position: relative;
+
+    width: 76px;
+    height: 76px;
+
+    margin: 0 auto 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 48px;
+
+    filter:
+        drop-shadow(
+            0 0 12px rgba(255,70,150,0.8)
+        )
+        drop-shadow(
+            0 0 35px rgba(255,60,150,0.35)
+        );
+
+    animation:
+        heartFloat 3s ease-in-out infinite;
+}
+
+.final-heart::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -18px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255,120,190,0.16);
+
+    box-shadow:
+        0 0 35px rgba(255,80,170,0.12);
+
+    animation:
+        heartRing 3s ease-out infinite;
+}
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.08);
+    }
+}
+
+@keyframes heartRing {
+
+    0% {
+        transform: scale(0.7);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   SMALL TEXT
+========================================= */
+
+.final-small {
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.55);
+
+    margin-bottom: 22px;
+
+    opacity: 0;
+
+    animation:
+        finalTextAppear 1s ease 0.8s forwards;
+}
+
+
+/* =========================================
+   MAIN LOVE TEXT
+========================================= */
+
+.final-title {
+
+    margin: 0 0 25px;
+
+    font-size:
+        clamp(44px, 11vw, 72px);
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -2px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #ffffff 15%,
+            #dcd2ff 45%,
+            #ffffff 70%,
+            #c6b8ff 90%
+        );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    opacity: 0;
+
+    animation:
+        finalTitleAppear 1.5s ease 1.1s forwards,
+        textShimmer 6s ease-in-out 2.5s infinite;
+}
+
+@keyframes finalTitleAppear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px)
+            scale(0.94);
+
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+    }
+}
+
+@keyframes textShimmer {
+
+    0%,
+    100% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+}
+
+
+/* =========================================
+   FINAL MESSAGE
+========================================= */
+
+.final-message {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    line-height: 1.9;
+
+    color: rgba(255,255,255,0.65);
+
+    opacity: 0;
+
+    animation:
+        finalTextAppear 1.3s ease 1.8s forwards;
+}
+
+@keyframes finalTextAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   FLOATING FINAL PARTICLES
+========================================= */
+
+.final-particle {
+
+    position: fixed;
+
+    width: 3px;
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 8px rgba(255,255,255,0.8);
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    animation:
+        particleRise var(--duration)
+        ease-in-out infinite;
+}
+
+@keyframes particleRise {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.5);
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translateY(-180px)
+            scale(1);
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .card.final-visible {
+
+        width: calc(100% - 20px);
+
+        padding:
+            48px
+            20px;
+    }
+
+    .final-heart {
+
+        width: 65px;
+        height: 65px;
+
+        font-size: 42px;
+
+        margin-bottom: 25px;
+    }
+
+    .final-small {
+
+        font-size: 9px;
+
+        letter-spacing: 4px;
+    }
+
+    .final-title {
+
+        font-size: 45px;
+
+        letter-spacing: -1.5px;
+    }
+
+    .final-message {
+
+        font-size: 14px;
+
+        line-height: 1.8;
+    }
+}
+body.final-mode .moon {
+    opacity: 0.18;
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    transform: scale(0.85);
+}
+
+body.final-mode .stars {
+    opacity: 0.75;
+
+    transition: opacity 2s ease;
+}
